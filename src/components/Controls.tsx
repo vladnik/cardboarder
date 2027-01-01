@@ -1,6 +1,7 @@
 import { useRef, type ChangeEvent, type ComponentProps, type ReactNode } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { LicenseFooter } from './LicenseDialog'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldDescription, FieldLabel, FieldSet, FieldTitle } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -229,7 +230,7 @@ export function Controls(props: Props) {
     <aside className="flex flex-col gap-5 overflow-y-auto border-t bg-background p-5 md:border-t-0 md:border-r">
       <div className="flex items-center gap-2.5">
         <img
-          src="/logo.png"
+          src={`${import.meta.env.BASE_URL}logo.png`}
           alt="Cardboarder logo"
           className="size-8 rounded-md object-cover ring-1 ring-border"
         />
@@ -746,6 +747,7 @@ export function Controls(props: Props) {
           </dl>
         </>
       )}
+      <LicenseFooter />
     </aside>
   )
 }

@@ -2,6 +2,8 @@
 
 Turn 3D models (`.stl` and `.obj`) into cuttable cardboard and sheet-material templates right in the browser.
 
+**Live app:** https://vladnik.github.io/cardboarder/
+
 ## Features
 
 - **3D Model Import & Repair**: Load `.stl` and `.obj` files with automatic vertex welding, mesh simplification, and basic mesh repair.
