@@ -1,3 +1,4 @@
+import { sheetLogo, type LogoPlacement } from './logoMark'
 import {
   placePoint,
   type CalibrationSquare,
@@ -86,6 +87,7 @@ export interface SheetDrawing {
   marks: FoldSegment[]
   labels: SheetText[]
   calibration: { square: CalibrationSquare; texts: SheetText[] } | null
+  logo: LogoPlacement | null
 }
 
 /** The part number (or a label like "1A" or "X3"), as large as fits in the clear circle. */
@@ -175,6 +177,7 @@ export function drawSheets({ spec, sheets, calibration }: PackResult): SheetDraw
         i === 0 && calibration
           ? { square: calibration, texts: calibrationTexts(calibration) }
           : null,
+      logo: sheetLogo(spec),
     }
   })
 }

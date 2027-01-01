@@ -130,5 +130,24 @@ describe('3D assembly reference page', () => {
     const files = unzipSync(svgZip.data as Uint8Array)
     expect(Object.keys(files)[0]).toBe('cube-reference.svg')
     expect(strFromU8(files['cube-reference.svg'])).toContain('Assembly Reference - cube.stl')
+    expect(strFromU8(files['cube-reference.svg'])).toContain('<g id="logo">')
+    expect(strFromU8(files['cube-reference.svg'])).toContain('Cardboarder')
+  })
+})
+
+describe('app logo on printable pages', () => {
+  it('renders the logo on SVG and PDF cut sheets', () => {
+    const svg = svgOf([[50, 30]]).data as string
+    expect(svg).toContain('<g id="logo">')
+    expect(svg).toContain('Cardboarder')
+
+    const { pages } = pdfOf([[50, 30]])
+    expect(pages[0]).toContain('(Cardboarder) Tj')
+  })
+
+  it('omits the logo when the sheet margin is too thin', () => {
+    const tight: SheetSpec = { ...LETTER, margin: 2 }
+    const svg = svgOf([[50, 30]], tight).data as string
+    expect(svg).not.toContain('<g id="logo">')
   })
 })

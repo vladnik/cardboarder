@@ -1,3 +1,4 @@
+import { referenceLogo, type LogoPlacement } from './logoMark'
 import type { PackResult } from './packSheets'
 import { partLabel } from './parts'
 import { AXIS_ORDER } from './sliceMesh'
@@ -26,6 +27,7 @@ export interface ReferencePageDrawing {
   height: number
   segments: ReferenceSegment[]
   texts: ReferenceText[]
+  logo: LogoPlacement | null
 }
 
 interface Vec3 {
@@ -478,5 +480,5 @@ export function buildReferencePage(
     })
   }
 
-  return { width, height, segments, texts }
+  return { width, height, segments, texts, logo: referenceLogo(width, pad) }
 }

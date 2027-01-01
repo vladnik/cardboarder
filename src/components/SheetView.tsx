@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { drawLogoCanvas, sheetLogo } from '../lib/logoMark'
 import {
   placePoint,
   type CalibrationSquare,
@@ -189,6 +190,7 @@ function drawReferencePage(
     context.font = `${bold ? 600 : 400} ${size}px Helvetica, Arial, sans-serif`
     context.fillText(text, x, y)
   }
+  if (reference.logo) drawLogoCanvas(context, reference.logo)
 }
 
 interface CanvasProps {
@@ -337,4 +339,6 @@ function drawSheet(
     context.font = `600 ${size}px Helvetica, Arial, sans-serif`
     context.fillText(text, x, y)
   }
+  const logo = sheetLogo(spec)
+  if (logo) drawLogoCanvas(context, logo)
 }

@@ -1,4 +1,5 @@
 import { strToU8, zipSync, zlibSync } from 'fflate'
+import { logoToPdf, logoToSvg } from './logoMark'
 import type { PackResult } from './packSheets'
 import type { ReferencePageDrawing, ReferenceText } from './referencePage'
 import {
@@ -32,6 +33,7 @@ export function toSvg({
   marks,
   labels,
   calibration,
+  logo,
 }: SheetDrawing): string {
   const [w, h] = [format(width), format(height)]
   const line = `fill="none" stroke="#000" stroke-width="${LINE_WIDTH_MM}" stroke-linejoin="round"`
@@ -81,7 +83,9 @@ export function toSvg({
       '</g>',
     )
   }
-  lines.push(`<g id="labels" ${font}>`, ...labels.map(text), '</g>', '</svg>', '')
+  lines.push(`<g id="labels" ${font}>`, ...labels.map(text), '</g>')
+  if (logo) lines.push(logoToSvg(logo))
+  lines.push('</svg>', '')
   return lines.join('\n')
 }
 
@@ -90,7 +94,13 @@ function escapeXml(value: string): string {
 }
 
 /** One SVG for the 3D Assembly Reference page, sized in mm. */
-export function referenceToSvg({ width, height, segments, texts }: ReferencePageDrawing): string {
+export function referenceToSvg({
+  width,
+  height,
+  segments,
+  texts,
+  logo,
+}: ReferencePageDrawing): string {
   const [w, h] = [format(width), format(height)]
   const segment = ({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) =>
     `<line x1="${format(x1)}" y1="${format(y1)}" x2="${format(x2)}" y2="${format(y2)}"/>`
@@ -118,13 +128,14 @@ export function referenceToSvg({ width, height, segments, texts }: ReferencePage
     '<g id="labels" fill="#222" font-family="Helvetica, Arial, sans-serif">',
     ...texts.map(textEl),
     '</g>',
+    ...(logo ? [logoToSvg(logo)] : []),
     '</svg>',
     '',
   ]
   return lines.join('\n')
 }
 
-function referencePdfContent({ height, segments, texts }: ReferencePageDrawing): string {
+function referencePdfContent({ height, segments, texts, logo }: ReferencePageDrawing): string {
   const scale = POINTS_PER_MM.toFixed(10)
   const lines = [
     `${scale} 0 0 -${scale} 0 ${format(height * POINTS_PER_MM)} cm`,
@@ -166,6 +177,7 @@ function referencePdfContent({ height, segments, texts }: ReferencePageDrawing):
     lines.push(`/F1 ${format(size)} Tf 1 0 0 -1 ${format(left)} ${format(y)} Tm (${escaped}) Tj`)
   }
   lines.push('ET')
+  if (logo) lines.push(logoToPdf(logo))
   return lines.join('\n')
 }
 
@@ -249,6 +261,7 @@ function pdfContent({
   marks,
   labels,
   calibration,
+  logo,
 }: SheetDrawing): string {
   const scale = POINTS_PER_MM.toFixed(10)
   const lines = [
@@ -291,6 +304,7 @@ function pdfContent({
     lines.push(`/F1 ${format(size)} Tf 1 0 0 -1 ${format(left)} ${format(y)} Tm (${escaped}) Tj`)
   }
   lines.push('ET')
+  if (logo) lines.push(logoToPdf(logo))
   return lines.join('\n')
 }
 
